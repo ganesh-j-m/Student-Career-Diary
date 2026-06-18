@@ -1,0 +1,438 @@
+/* ============================================================
+   Career Katta — Shared Design System
+   ============================================================ */
+
+:root {
+    --ck-dark:    #0f172a;
+    --ck-slate:   #1e293b;
+    --ck-blue:    #1e40af;
+    --ck-accent:  #b58926;
+    --ck-green:   #059669;
+    --ck-red:     #dc2626;
+    --ck-light:   #f8fafc;
+    --ck-border:  #e2e8f0;
+    --font-main:  'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Khand', sans-serif;
+    --radius-card: 20px;
+    --shadow-card: 0 8px 30px rgba(15,23,42,0.09);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+    min-height: 100vh;
+    color: #334155;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Page wrapper ──────────────────────────────────────────── */
+.ck-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Top Navigation Bar ────────────────────────────────────── */
+.ck-navbar {
+    background: var(--ck-dark);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.ck-navbar .brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f59e0b;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ck-navbar .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.ck-navbar .nav-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.ck-navbar .nav-links a:hover,
+.ck-navbar .nav-links a.active {
+    background: rgba(245,158,11,0.15);
+    color: #f59e0b;
+}
+
+.ck-navbar .nav-links a.active {
+    border-bottom: 2px solid #f59e0b;
+}
+
+.ck-navbar .user-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ck-navbar .btn-logout {
+    background: none;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.ck-navbar .btn-logout:hover { background: #ef4444; color: #fff; }
+
+/* ── Content wrapper ───────────────────────────────────────── */
+.ck-content {
+    flex: 1;
+    padding: 28px 16px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.ck-card {
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 28px;
+    border: 1px solid var(--ck-border);
+}
+
+.ck-card-accent {
+    border-top: 6px solid var(--ck-accent);
+}
+
+/* ── Page hero header ──────────────────────────────────────── */
+.page-hero {
+    background: linear-gradient(135deg, var(--ck-dark), #334155);
+    color: #fff;
+    border-radius: var(--radius-card);
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.page-hero .icon { font-size: 2rem; }
+
+.page-hero h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.page-hero p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* ── Section headers ───────────────────────────────────────── */
+.section-header {
+    background: linear-gradient(135deg, var(--ck-dark), #334155);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 28px 0 16px;
+    font-family: var(--font-display);
+}
+
+/* ── Stat cards ────────────────────────────────────────────── */
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--ck-border);
+    padding: 16px 14px;
+    text-align: center;
+    transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+}
+
+.stat-card .stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.stat-card .stat-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.form-label { font-weight: 600; font-size: 0.88rem; color: #374151; }
+.required-star { color: #ef4444; font-weight: 700; }
+
+.form-control, .form-select {
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ck-blue);
+    box-shadow: 0 0 0 3px rgba(30,64,175,0.12);
+    outline: none;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-ck-primary {
+    background: var(--ck-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-ck-primary:hover { background: #1d3a9e; transform: translateY(-1px); }
+.btn-ck-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-ck-gold {
+    background: var(--ck-accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-ck-gold:hover { background: #9a7420; }
+
+.btn-ck-danger {
+    background: var(--ck-red);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* ── Calendar ──────────────────────────────────────────────── */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: #64748b;
+    padding: 4px 0;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: default;
+    transition: all 0.15s;
+}
+
+.day-perfect   { background: #d1fae5 !important; color: #065f46 !important; border: 2px solid #34d399; }
+.day-incomplete{ background: #fef3c7 !important; color: #92400e !important; border: 2px solid #fbbf24; }
+
+/* ── Leaderboard ───────────────────────────────────────────── */
+.leaderboard-table th {
+    background: var(--ck-dark);
+    color: #fff;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 10px 12px;
+}
+
+.leaderboard-table td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+    padding: 10px 12px;
+}
+
+/* ── Alert/Badge ───────────────────────────────────────────── */
+.ck-alert-success {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-left: 5px solid var(--ck-green);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #065f46;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.ck-alert-warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #92400e;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.completed-badge {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ── Preview image ─────────────────────────────────────────── */
+.preview-img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px dashed #cbd5e1;
+    padding: 2px;
+    margin-top: 6px;
+}
+
+/* ── Loading overlay ───────────────────────────────────────── */
+#loadingOverlay {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,0.88);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+#loadingOverlay.active { opacity: 1; visibility: visible; }
+
+.loader-pct {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 800;
+    color: #f59e0b;
+}
+
+/* ── Month section ─────────────────────────────────────────── */
+.month-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.month-section.active-month { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Step progress indicator ───────────────────────────────── */
+.step-bar {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ck-border);
+}
+
+.step-item {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #f8fafc;
+    color: #94a3b8;
+    border-right: 1px solid var(--ck-border);
+    position: relative;
+}
+
+.step-item:last-child { border-right: none; }
+.step-item.done  { background: #d1fae5; color: #065f46; }
+.step-item.active { background: var(--ck-dark); color: #f59e0b; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .ck-content { padding: 16px 10px 40px; }
+    .ck-card { padding: 16px; }
+    .page-hero { padding: 16px; gap: 10px; }
+    .page-hero h2 { font-size: 1.4rem; }
+    .ck-navbar .nav-links a { font-size: 0.72rem; padding: 5px 8px; }
+    .ck-navbar .user-chip { display: none; }
+    .leaderboard-table th, .leaderboard-table td { font-size: 0.7rem; padding: 6px 4px; }
+}

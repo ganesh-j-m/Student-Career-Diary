@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>करिअर कट्टा — दैनिक नोंद</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.category-block {
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-block::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    border-radius: 4px 0 0 4px;
+}
+
+.cat-exercise::before  { background: #10b981; }
+.cat-reading::before   { background: #3b82f6; }
+.cat-screentime::before{ background: #ef4444; }
+
+.category-title {
+    font-family: 'Khand', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cat-exercise   .category-title { color: #065f46; }
+.cat-reading    .category-title { color: #1e40af; }
+.cat-screentime .category-title { color: #991b1b; }
+
+.step-number {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 800;
+    flex-shrink: 0;
+}
+
+.cat-exercise   .step-number { background: #d1fae5; color: #065f46; }
+.cat-reading    .step-number { background: #dbeafe; color: #1e40af; }
+.cat-screentime .step-number { background: #fee2e2; color: #991b1b; }
+
+.submit-panel {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    margin-top: 8px;
+}
+
+.submit-panel h5 {
+    font-family: 'Khand', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.locked-day-panel {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 2px solid #34d399;
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.locked-day-panel .big-check { font-size: 4rem; margin-bottom: 12px; }
+.locked-day-panel h4 { font-family: 'Khand', sans-serif; font-size: 1.7rem; color: #065f46; font-weight: 700; }
+
+.history-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.history-date {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.history-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.history-stat {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+</style>
+</head>
+<body class="ck-page">
+
+<div id="navbar-placeholder"></div>
+
+<main class="ck-content">
+
+    <div class="page-hero">
+        <span class="icon">📝</span>
+        <div>
+            <h2>दैनिक नोंद ट्रॅकर</h2>
+            <p id="heroDate">आजची तारीख लोड होत आहे...</p>
+        </div>
+    </div>
+
+    <!-- Already done today -->
+    <div class="locked-day-panel d-none" id="alreadyDonePanel">
+        <div class="big-check">✅</div>
+        <h4>आजची नोंद पूर्ण झाली!</h4>
+        <p class="text-success fw-bold mb-4">आजचा सर्व डेटा आणि तिन्ही स्क्रीनशॉट यशस्वीरीत्या लॉक झाले आहेत.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap" id="todaySummaryBadges"></div>
+        <div class="mt-4">
+            <a href="dashboard.html" class="btn-ck-primary" style="text-decoration:none;border-radius:12px;padding:12px 28px;">
+                <i class="bi bi-speedometer2"></i> डॅशबोर्ड पहा
+            </a>
+        </div>
+    </div>
+
+    <!-- Daily form -->
+    <div id="dailyFormWrap">
+
+        <!-- Category 1: Exercise -->
+        <div class="category-block cat-exercise">
+            <div class="category-title">
+                <div class="step-number">१</div>
+                <i class="bi bi-heart-pulse-fill"></i> शारीरिक व्यायाम / चालणे
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label">व्यायामाचा वेळ (मिनिटांत) <span class="required-star">*</span></label>
+                    <input type="number" class="form-control" id="d_walkTime" min="1" max="999" placeholder="उदा. 45">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">व्यायामाचा स्क्रीनशॉट <span class="required-star">*</span></label>
+                    <input type="file" class="form-control" id="dailyWalkImg" accept="image/*"
+                        onchange="handleFileSelect(this,'prev-walk')">
+                    <img id="prev-walk" class="preview-img d-none" alt="Preview">
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 2: Book Reading -->
+        <div class="category-block cat-reading">
+            <div class="category-title">
+                <div class="step-number">२</div>
+                <i class="bi bi-book-bookmark-fill"></i> पुस्तक वाचन प्रगती
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label">पुस्तकाचे नाव <span class="required-star">*</span></label>
+                    <input type="text" class="form-control" id="d_bookName" placeholder="उदा. श्यामची आई">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">लेखकाचे नाव <span class="required-star">*</span></label>
+                    <input type="text" class="form-control" id="d_bookAuthor" placeholder="उदा. साने गुरुजी">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">आज वाचलेली पाने <span class="required-star">*</span></label>
+                    <input type="number" class="form-control" id="d_bookPages" min="1" placeholder="उदा. 15">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">वाचनाचा स्क्रीनशॉट <span class="required-star">*</span></label>
+                    <input type="file" class="form-control" id="dailyBookImg" accept="image/*"
+                        onchange="handleFileSelect(this,'prev-book')">
+                    <img id="prev-book" class="preview-img d-none" alt="Preview">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">वाचलेल्या पानांचा सारांश (किमान ३० शब्द) <span class="required-star">*</span></label>
+                    <textarea class="form-control" id="d_bookSummary" rows="3"
+                        placeholder="आज वाचलेल्या पानांमधून काय शिकलात, कोणती विचार उत्पन्न झाली..."></textarea>
+                    <div id="wordCountFeedback" class="small text-muted mt-1">शब्द: 0 / ३० किमान</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 3: Screen Time -->
+        <div class="category-block cat-screentime">
+            <div class="category-title">
+                <div class="step-number">३</div>
+                <i class="bi bi-phone-vibrate-fill"></i> मोबाईल स्क्रीन टाईम
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label">एकूण स्क्रीन टाईम (मिनिटांत) <span class="required-star">*</span></label>
+                    <input type="number" class="form-control" id="d_screenTime" min="1" placeholder="उदा. 120">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">Digital Wellbeing स्क्रीनशॉट <span class="required-star">*</span></label>
+                    <input type="file" class="form-control" id="dailyScreenImg" accept="image/*"
+                        onchange="handleFileSelect(this,'prev-screen')">
+                    <img id="prev-screen" class="preview-img d-none" alt="Preview">
+                </div>
+            </div>
+        </div>
+
+        <!-- Important note -->
+        <div class="ck-alert-warning mb-4">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <strong>महत्त्वाचे:</strong> जुना स्क्रीनशॉट किंवा मागील दिवसाचा मजकूर रिपीट करता येणार नाही.
+            सिस्टीम डुप्लिकेट डेटा आपोआप ओळखेल आणि नाकारेल.
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-panel">
+            <h5><i class="bi bi-cloud-arrow-up-fill"></i> सर्व माहिती तयार आहे?</h5>
+            <p class="text-white-50 small mb-3">तिन्ही विभाग भरल्यानंतर आणि स्क्रीनशॉट अपलोड केल्यानंतरच सबमिट करा.</p>
+            <button class="btn-ck-gold w-100 py-3" id="submitBtn" onclick="submitDaily()"
+                style="font-family:'Khand';font-size:1.3rem;border-radius:12px;">
+                <i class="bi bi-check2-circle"></i> आजची दैनिक नोंद सबमिट करा
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Recent history -->
+    <div class="section-header mt-5">📅 मागील नोंदी (Recent History)</div>
+    <div id="historyList">
+        <p class="text-muted small">लोड होत आहे...</p>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="shared.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const phone = requireAuth();
+    if (!phone) throw new Error('not logged in');
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db  = getDatabase(app);
+
+    buildNavbar('daily');
+
+    const profile = Session.get('profile') || {};
+    if (!profile.studentName) { window.location.href = 'profile.html'; }
+
+    const now      = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    document.getElementById('heroDate').innerText =
+        now.toLocaleDateString('mr-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+    let dailyData = Session.get('daily') || {};
+
+    // Check today already done
+    function checkTodayLock() {
+        if (dailyData[todayStr] && dailyData[todayStr].walkTime) {
+            document.getElementById('dailyFormWrap').classList.add('d-none');
+            document.getElementById('alreadyDonePanel').classList.remove('d-none');
+
+            const t = dailyData[todayStr];
+            const badges = [
+                `🏃 ${t.walkTime} मिनिटे व्यायाम`,
+                `📖 ${t.bookPages} पाने वाचन`,
+                `📱 ${t.screenTime} मिनिटे स्क्रीन`
+            ];
+            document.getElementById('todaySummaryBadges').innerHTML =
+                badges.map(b => `<span class="badge bg-success px-3 py-2 fw-bold" style="font-size:0.9rem;">${b}</span>`).join('');
+        }
+    }
+    checkTodayLock();
+
+    // Word count feedback
+    document.getElementById('d_bookSummary').addEventListener('input', function() {
+        const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+        const el    = document.getElementById('wordCountFeedback');
+        el.innerText = `शब्द: ${words} / ३० किमान`;
+        el.className = words >= 30 ? 'small text-success mt-1 fw-bold' : 'small text-muted mt-1';
+    });
+
+    // Render history
+    function renderHistory() {
+        const list = document.getElementById('historyList');
+        const keys = Object.keys(dailyData).sort().reverse().slice(0, 10);
+        if (!keys.length) { list.innerHTML = '<p class="text-muted small">अजून कोणतीही नोंद नाही.</p>'; return; }
+        list.innerHTML = keys.map(k => {
+            const d = dailyData[k];
+            const [y,m,day] = k.split('-');
+            const dateLabel = new Date(+y,+m-1,+day).toLocaleDateString('mr-IN',{day:'numeric',month:'short',year:'numeric'});
+            const allDone = d.walkTime && d.bookName && d.screenTime && d.walkImg && d.bookImg && d.screenImg;
+            return `<div class="history-card">
+                <span class="history-date">📅 ${dateLabel}</span>
+                <div class="history-stats">
+                    <span class="history-stat">🏃 ${d.walkTime||0} मि.</span>
+                    <span class="history-stat">📖 ${d.bookPages||0} पाने</span>
+                    <span class="history-stat">📱 ${d.screenTime||0} मि.</span>
+                    <span class="history-stat ${allDone ? 'text-success' : 'text-warning'}">${allDone ? '✅ पूर्ण' : '⚠️ अपूर्ण'}</span>
+                </div>
+            </div>`;
+        }).join('');
+    }
+    renderHistory();
+
+    // ── Submit ───────────────────────────────────────────────────
+    window.submitDaily = async () => {
+        if (dailyData[todayStr]) {
+            showAlert('आधीच लॉक', '🔒 आजचा डेटा आधीच सबमिट आणि लॉक झाला आहे!');
+            return;
+        }
+
+        const walkTime   = document.getElementById('d_walkTime').value.trim();
+        const bookName   = document.getElementById('d_bookName').value.trim();
+        const bookAuthor = document.getElementById('d_bookAuthor').value.trim();
+        const bookPages  = document.getElementById('d_bookPages').value.trim();
+        const summary    = document.getElementById('d_bookSummary').value.trim();
+        const screenTime = document.getElementById('d_screenTime').value.trim();
+
+        if (!walkTime || !bookName || !bookAuthor || !bookPages || !summary || !screenTime ||
+            !window.fileStore['dailyWalkImg'] || !window.fileStore['dailyBookImg'] || !window.fileStore['dailyScreenImg']) {
+            showAlert('माहिती अपूर्ण', '❌ सर्व ३ विभाग पूर्ण भरणे आणि तिन्ही स्क्रीनशॉट अपलोड करणे अनिवार्य आहे!');
+            return;
+        }
+
+        const words = summary.split(/\s+/).filter(w => w.length > 0);
+        if (words.length < 30) {
+            showAlert('सारांश मर्यादित', `⚠️ पुस्तकाचा सारांश किमान ३० शब्दांचा असणे आवश्यक आहे. सध्या ${words.length} शब्द आहेत.`);
+            return;
+        }
+
+        // Duplicate detection
+        let dup = false;
+        const sumLower = summary.toLowerCase().trim();
+        Object.keys(dailyData).forEach(k => {
+            const old = dailyData[k];
+            ['dailyWalkImg','dailyBookImg','dailyScreenImg'].forEach(fk => {
+                const cur = window.fileStore[fk];
+                if (cur && old[fk+'_name'] === cur.name && old[fk+'_size'] === cur.size) dup = true;
+            });
+            if (old.bookSummary && old.bookSummary.toLowerCase().trim() === sumLower) dup = true;
+        });
+
+        if (dup) {
+            showAlert('सुरक्षा इशारा', '⚠️ अपलोड केलेला स्क्रीनशॉट किंवा सारांश मागील नोंदीशी जुळतो. कृपया आजचा नवीन खरा डेटा टाका.');
+            return;
+        }
+
+        triggerLoader(async () => {
+            const entry = {
+                walkTime: parseInt(walkTime),
+                walkImg: window.fileStore['dailyWalkImg'].base64,
+                walkImg_name: window.fileStore['dailyWalkImg'].name,
+                walkImg_size: window.fileStore['dailyWalkImg'].size,
+                bookName, bookAuthor,
+                bookPages: parseInt(bookPages),
+                bookSummary: summary,
+                bookImg: window.fileStore['dailyBookImg'].base64,
+                bookImg_name: window.fileStore['dailyBookImg'].name,
+                bookImg_size: window.fileStore['dailyBookImg'].size,
+                screenTime: parseInt(screenTime),
+                screenImg: window.fileStore['dailyScreenImg'].base64,
+                screenImg_name: window.fileStore['dailyScreenImg'].name,
+                screenImg_size: window.fileStore['dailyScreenImg'].size,
+                submittedAt: new Date().toISOString()
+            };
+
+            try {
+                await set(ref(db, `DiaryUsers/${phone}/DailyTracker/${todayStr}`), entry);
+                dailyData[todayStr] = entry;
+                Session.set('daily', dailyData);
+
+                // Update leaderboard
+                let tw = 0, tp = 0, ts = 0;
+                Object.values(dailyData).forEach(d => {
+                    tw += parseInt(d.walkTime  || 0);
+                    tp += parseInt(d.bookPages || 0);
+                    ts += parseInt(d.screenTime|| 0);
+                });
+                await set(ref(db, `LightweightLeaderboard/${phone}`), {
+                    name: profile.studentName || 'विद्यार्थी',
+                    walk: tw, pages: tp, screen: ts, phone,
+                    updatedAt: new Date().toISOString()
+                });
+
+                checkTodayLock();
+                renderHistory();
+                showAlert('यशस्वी', '🎉 अभिनंदन! आजची दैनिक प्रगती यशस्वीरीत्या सेव्ह आणि लॉक झाली!');
+            } catch(e) {
+                console.error(e);
+                showAlert('त्रुटी', '❌ डेटाबेस सेव्ह होऊ शकला नाही. पुन्हा प्रयत्न करा.');
+            }
+        });
+    };
+</script>
+</body>
+</html>

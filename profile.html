@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>करिअर कट्टा — प्रोफाइल माहिती</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.profile-locked-badge {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 2px solid #34d399;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #065f46;
+    font-weight: 700;
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:576px) { .field-row { grid-template-columns: 1fr; } }
+
+.lock-icon-big {
+    font-size: 2.2rem;
+    background: #d1fae5;
+    border-radius: 50%;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+.plan-card {
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid;
+}
+
+.plan-a { border-color: #34d399; background: #f0fdf4; }
+.plan-b { border-color: #fbbf24; background: #fffbeb; }
+</style>
+</head>
+<body class="ck-page">
+
+<div id="navbar-placeholder"></div>
+
+<main class="ck-content">
+
+    <!-- Step bar -->
+    <div class="step-bar">
+        <div class="step-item done">✅ लॉगिन</div>
+        <div class="step-item active">📋 प्रोफाइल</div>
+        <div class="step-item">📊 डॅशबोर्ड</div>
+        <div class="step-item">📝 दैनिक नोंद</div>
+        <div class="step-item">📖 करिअर डायरी</div>
+    </div>
+
+    <div class="page-hero">
+        <span class="icon">🏫</span>
+        <div>
+            <h2>प्रोफाइल माहिती</h2>
+            <p>एकदा लॉक केल्यावर ही माहिती बदलता येणार नाही — काळजीपूर्वक भरा.</p>
+        </div>
+    </div>
+
+    <!-- Locked badge (hidden by default) -->
+    <div class="profile-locked-badge mb-4 d-none" id="lockedBadge">
+        <div class="lock-icon-big">🔒</div>
+        <div>
+            <div style="font-size:1.05rem;">प्रोफाइल माहिती यशस्वीरीत्या लॉक झाली आहे!</div>
+            <div class="mt-1" id="lockedStudentLabel" style="font-size:0.85rem;font-weight:600;color:#047857;"></div>
+        </div>
+    </div>
+
+    <div class="ck-card ck-card-accent mb-4" id="profileFormCard">
+        <h5 class="fw-bold mb-4" style="font-family:'Khand';font-size:1.4rem;">
+            <i class="bi bi-person-badge-fill text-primary"></i> भाग १ : वैयक्तिक व महाविद्यालयीन माहिती
+        </h5>
+
+        <div class="mb-3">
+            <label class="form-label">महाविद्यालयाचे संपूर्ण नाव <span class="required-star">*</span></label>
+            <input type="text" class="form-control" id="f_college" placeholder="उदा. Shivaji Science College, Amravati" required>
+        </div>
+
+        <div class="field-row mb-3">
+            <div>
+                <label class="form-label">प्राचार्यांचे नाव <span class="required-star">*</span></label>
+                <input type="text" class="form-control" id="f_principal" placeholder="Dr. / Prof. ..." required>
+            </div>
+            <div>
+                <label class="form-label">समन्वयकाचे नाव <span class="required-star">*</span></label>
+                <input type="text" class="form-control" id="f_coordinator" placeholder="समन्वयकाचे नाव" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">विद्यार्थ्याचे संपूर्ण नाव (CAPITAL LETTERS मध्ये) <span class="required-star">*</span></label>
+            <input type="text" class="form-control fw-bold" id="f_name"
+                placeholder="FIRST NAME / MIDDLE NAME / LAST NAME"
+                oninput="this.value=this.value.toUpperCase()" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">विद्यार्थ्याचा वर्ग / कोर्स</label>
+            <input type="text" class="form-control" id="f_course" placeholder="उदा. B.Com. II Year / BSc Computer Science">
+        </div>
+
+        <!-- Plan A & B -->
+        <div class="section-header" style="margin-top:0;">भाग २ : ध्येय निश्चिती</div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="plan-card plan-a">
+                    <label class="form-label text-success fw-bold">
+                        <i class="bi bi-star-fill"></i> प्लॅन A — मुख्य करिअर ध्येय
+                    </label>
+                    <input type="text" class="form-control" id="f_planA" placeholder="Plan A साठी ध्येय व केलेले प्रयत्न...">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="plan-card plan-b">
+                    <label class="form-label text-warning fw-bold">
+                        <i class="bi bi-star-half"></i> प्लॅन B — पर्यायी करिअर ध्येय
+                    </label>
+                    <input type="text" class="form-control" id="f_planB" placeholder="Plan B साठी ध्येय व केलेले प्रयत्न...">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-ck-primary w-100 py-3" id="lockBtn" onclick="lockProfile()" style="font-family:'Khand';font-size:1.2rem;">
+            <i class="bi bi-lock-fill"></i> माहिती निश्चित (Lock) करा आणि डॅशबोर्डवर जा
+        </button>
+    </div>
+
+    <!-- Go to dashboard (after lock) -->
+    <div class="text-center d-none" id="goToDashBtn">
+        <a href="dashboard.html" class="btn-ck-primary" style="font-family:'Khand';font-size:1.1rem;text-decoration:none;padding:14px 36px;border-radius:12px;">
+            <i class="bi bi-speedometer2"></i> डॅशबोर्डवर जा
+        </a>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="shared.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const phone = requireAuth();
+    if (!phone) throw new Error('not logged in');
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db  = getDatabase(app);
+
+    buildNavbar('profile');
+
+    // Pre-fill if profile exists in session
+    const profile = Session.get('profile') || {};
+    if (profile.college)        document.getElementById('f_college').value     = profile.college;
+    if (profile.principalName)  document.getElementById('f_principal').value   = profile.principalName;
+    if (profile.coordinatorName)document.getElementById('f_coordinator').value = profile.coordinatorName;
+    if (profile.studentName)    document.getElementById('f_name').value        = profile.studentName;
+    if (profile.course)         document.getElementById('f_course').value      = profile.course;
+    if (profile.planA)          document.getElementById('f_planA').value       = profile.planA;
+    if (profile.planB)          document.getElementById('f_planB').value       = profile.planB;
+
+    // If profile already locked, show locked state
+    if (profile.studentName && profile.locked) {
+        setLockedUI(profile.studentName);
+    }
+
+    function setLockedUI(name) {
+        // Disable all form fields
+        ['f_college','f_principal','f_coordinator','f_name','f_course','f_planA','f_planB']
+            .forEach(id => { const el = document.getElementById(id); if(el) el.disabled = true; });
+
+        document.getElementById('lockBtn').classList.add('d-none');
+        document.getElementById('lockedBadge').classList.remove('d-none');
+        document.getElementById('lockedStudentLabel').innerText = `विद्यार्थी: ${name}`;
+        document.getElementById('goToDashBtn').classList.remove('d-none');
+    }
+
+    window.lockProfile = async () => {
+        const college     = document.getElementById('f_college').value.trim();
+        const principal   = document.getElementById('f_principal').value.trim();
+        const coordinator = document.getElementById('f_coordinator').value.trim();
+        const name        = document.getElementById('f_name').value.trim();
+        const course      = document.getElementById('f_course').value.trim();
+        const planA       = document.getElementById('f_planA').value.trim();
+        const planB       = document.getElementById('f_planB').value.trim();
+
+        if (!college || !principal || !coordinator || !name) {
+            showAlert('माहिती अपूर्ण', '⚠️ कृपया महाविद्यालय, प्राचार्य, समन्वयक आणि विद्यार्थ्याचे नाव अनिवार्यपणे भरा.');
+            return;
+        }
+
+        const profileData = {
+            college, principalName: principal, coordinatorName: coordinator,
+            studentName: name, course, planA, planB,
+            locked: true,
+            phone,
+            createdAt: new Date().toISOString()
+        };
+
+        triggerLoader(async () => {
+            try {
+                await set(ref(db, `DiaryUsers/${phone}/Profile`), profileData);
+                Session.set('profile', profileData);
+                setLockedUI(name);
+                showAlert('प्रोफाइल लॉक', '🔒 अभिनंदन! तुमची प्रोफाइल माहिती सिस्टीममध्ये कायमची लॉक झाली. आता डॅशबोर्डवर जा.');
+            } catch(e) {
+                console.error(e);
+                showAlert('त्रुटी', '❌ डेटाबेस एरर! पुन्हा प्रयत्न करा.');
+            }
+        });
+    };
+</script>
+</body>
+</html>
